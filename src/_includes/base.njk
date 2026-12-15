@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ site.description }}">
+    <meta name="theme-color" content="#023423">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ site.description }}">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/img/whichgear-logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
+    <script src="/js/demo.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="/">
+          <img src="/img/whichgear-logo.svg" alt="" width="44" height="44">
+          <span>{{ site.name }}</span>
+        </a>
+        <nav aria-label="Sections of this page">
+          <ul class="nav-list">
+            <li><a href="#what-you-see">What you see</a></li>
+            <li><a href="#spoken-gears">Spoken gears</a></li>
+            <li><a href="#good-to-know">Good to know</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#support">Support</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      {{ content | safe }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>{{ site.name }} is an independent app. It is not affiliated with, endorsed by or sponsored by Shimano. Shimano and Di2 are trade marks of Shimano Inc.</p>
+        <p><a href="#main">Back to the top</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
