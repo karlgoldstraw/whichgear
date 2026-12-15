@@ -68,7 +68,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--black);
+  /* No background here: the black is on html, so glows can sit behind sections. */
   color: var(--white);
   font-family: var(--font);
   font-size: var(--step-0);
@@ -554,16 +554,15 @@ a:hover {
 }
 
 /* Accessibility */
-#accessibility {
-  overflow: clip;
-}
-
+/* A wide green glow that spills behind the sections above and below and fades
+   to black. Its brightest colour is the brand green, the darkest green used:
+   white text on it is 13.8:1 and the softer text colours are 6.5:1 or more. */
 #accessibility::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 -20%;
-  width: 90%;
-  background: radial-gradient(ellipse closest-side, var(--green) 0%, rgb(2 52 35 / 0) 100%);
+  inset: -45% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, var(--green) 0%, var(--green) 25%, rgb(2 52 35 / 0) 100%);
   pointer-events: none;
 }
 
