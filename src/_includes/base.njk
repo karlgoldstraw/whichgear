@@ -57,6 +57,9 @@
               </ul>
               <p>If this ever changes, this page will be updated before the change is released.</p>
               <p>This website does not use cookies or analytics either.</p>
+              {% if site.contactEmail %}
+                <p>Questions about privacy? Email <a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a>.</p>
+              {% endif %}
             </div>
           </details>
           <details id="support">
