@@ -91,7 +91,6 @@ h1,
 h2,
 h3,
 .brand,
-.facts dt,
 .cards dt {
   font-family: var(--heading-font);
 }
@@ -441,19 +440,6 @@ a:hover {
   color: var(--soft);
 }
 
-/* What you see */
-.facts dt {
-  font-size: var(--step-2);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-}
-
-.facts dd {
-  max-width: 32em;
-  color: var(--soft);
-}
-
 
 /* Hero: text on the left, the display on the right with a green glow behind
    it that fades into the black. */
@@ -529,27 +515,51 @@ a:hover {
   border-radius: 0.6rem;
 }
 
-/* What you see: plain cards with a faint border */
-.facts {
+/* What you see: large cards, each with a drawn icon, a big heading and one short line */
+.features {
   display: grid;
   gap: 1rem;
   margin-block-start: clamp(2.5rem, 6vw, 4rem);
+  padding: 0;
+  list-style: none;
 }
 
 @media (min-width: 46rem) {
-  .facts {
+  .features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.facts div {
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+.features li {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 4vw, 3rem);
   border: 1px solid var(--line);
-  border-radius: 1.5rem;
+  border-radius: 2rem;
+  background: rgb(255 255 255 / 0.035);
 }
 
-.facts dd {
-  margin-block-start: 0.75rem;
+.features__icon {
+  width: auto;
+  height: clamp(4rem, 9vw, 6rem);
+  margin-block-end: clamp(2.5rem, 7vw, 5rem);
+  align-self: flex-start;
+  font-family: var(--heading-font);
+}
+
+.features h3 {
+  max-width: 13em;
+  margin-block-start: auto;
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.features p {
+  max-width: 30em;
+  margin-block-start: 1.25rem;
   color: var(--soft);
 }
 
