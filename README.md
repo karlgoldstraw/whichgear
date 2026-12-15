@@ -13,6 +13,8 @@ It is built with [Eleventy](https://www.11ty.dev/) (also written 11ty), a tool t
 | `src/_data/site.json` | Details used across the page. Put the public contact email in `contactEmail`, and the App Store address in `appStoreUrl` once the app is released. |
 | `src/css/site.css` | Colours, type and layout. |
 | `src/js/demo.js` | The gear display that visitors can try. |
+| `src/js/site.js` | Opens the privacy and support sections when linked to, and runs the entrance animations. |
+| `src/img/download-on-the-app-store.svg` | Apple's official App Store badge. Apple's rules say it must not be altered. |
 
 ## See it on your own computer
 
@@ -33,4 +35,4 @@ The app's own code is kept in a separate, private repository.
 
 ## Accessibility
 
-The site aims to meet WCAG 2.2 level AA. It uses the brand green (`#023423`), lime (`#CBFC70`) and black, with white body text; every text and background pairing is 11:1 or better. The gear display works with a keyboard and announces each change to screen readers in the same words the app speaks. Without JavaScript it shows a still picture and the same information as text.
+The site aims to meet WCAG 2.2 level AA. It has a black ground with the brand green (`#023423`) fading into it, white text and buttons, and the brand lime (`#CBFC70`) for small details only; all text is at least 4.9:1 against what is behind it. Entrance animations are switched off for visitors who ask for reduced motion. The gear display works with a keyboard and announces each change to screen readers in the same words the app speaks. Without JavaScript it shows a still picture and the same information as text.

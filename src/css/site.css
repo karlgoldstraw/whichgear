@@ -1,38 +1,52 @@
-/* WhichGear website.
-   Colours: brand green, brand lime and black, with white for body text on the
-   dark grounds and the app's amber for the cross-chaining warning only.
-   Contrast (WCAG 2.2 needs 4.5:1 for text, 3:1 for controls and focus rings):
-   lime on green 11.7:1, white on green 13.8:1, black on lime 17.6:1,
-   white on black 21:1, lime on black 17.6:1, black on amber 12.9:1. */
+/* WhichGear website. Black ground throughout, with the brand green only ever
+   fading into it. White type and white buttons. Lime is kept for small
+   details: the logo and focus rings. Headings are Montserrat, text is Inter.
+   Contrast: white on black 21:1; white on the deepest green 13.8:1; soft text
+   (#a9b5ae) on black 9.6:1 and on green 6.3:1; lime on black 17.6:1;
+   black on white buttons 21:1; black on amber 12.9:1. */
 
 @font-face {
-  font-family: "Archivo";
-  src: url("../fonts/archivo-latin-standard-normal.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
   --green: #023423;
+  --green-glow: #07492f;
   --lime: #cbfc70;
   --black: #000000;
   --white: #ffffff;
+  --soft: #a9b5ae;
+  --line: rgb(255 255 255 / 0.14);
+  --card: rgb(255 255 255 / 0.065);
+  --card-line: rgb(255 255 255 / 0.2);
   --amber: #ffbf33;
 
-  --ground: var(--green);
-  --ink: var(--white);
-  --accent: var(--lime);
-
-  --step--1: 0.889rem;
+  --step--1: 0.9375rem;
   --step-0: 1.125rem;
-  --step-1: 1.424rem;
-  --step-2: 1.802rem;
-  --step-3: clamp(2.281rem, 1.6rem + 3vw, 3.247rem);
-  --step-5: clamp(2.887rem, 1.2rem + 7.4vw, 5.85rem);
+  --step-1: 1.375rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  --step-5: clamp(3rem, 1rem + 9vw, 7.5rem);
+
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --heading-font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.035em;
 
   --gap: clamp(1.25rem, 4vw, 2.5rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 *,
@@ -45,6 +59,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 1rem;
+  background: var(--black);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -55,11 +70,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--black);
+  /* No background here: the black is on html, so glows can sit behind sections. */
   color: var(--white);
-  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font);
   font-size: var(--step-0);
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -74,12 +90,18 @@ dd {
 }
 
 h1,
+h2,
+h3,
+.brand,
+.cards dt {
+  font-family: var(--heading-font);
+}
+
+h1,
 h2 {
-  font-stretch: 125%;
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  color: var(--accent);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1;
   text-wrap: balance;
 }
 
@@ -93,26 +115,26 @@ h2 {
 
 h3 {
   font-size: var(--step-1);
-  font-weight: 700;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 a {
   color: inherit;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.2em;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.22em;
 }
 
 a:hover {
-  text-decoration-thickness: 0.16em;
+  text-decoration-color: var(--lime);
 }
 
-/* One focus ring for everything: it takes the text colour of the band it is in,
-   so it is always at least 11:1 against the ground behind it. */
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--lime);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 [tabindex="-1"]:focus {
@@ -137,53 +159,31 @@ a:hover {
   top: 1rem;
   z-index: 10;
   padding: 0.75rem 1rem;
-  background: var(--lime);
+  border-radius: 999px;
+  background: var(--white);
   color: var(--black);
-  font-weight: 700;
-  transform: translateY(-200%);
+  font-weight: 650;
+  transform: translateY(-250%);
 }
 
 .skip-link:focus {
   transform: none;
-  outline-color: var(--white);
 }
 
 .wrap {
-  width: min(100% - 2 * var(--gap), 72rem);
+  width: min(100% - 2 * var(--gap), 70rem);
   margin-inline: auto;
 }
 
-/* Bands: each sets its own ground, text and accent colours. */
 .band {
-  background: var(--ground);
-  color: var(--ink);
-  padding-block: clamp(3rem, 9vw, 6.5rem);
-}
-
-.band--green,
-.site-header {
-  --ground: var(--green);
-  --ink: var(--white);
-  --accent: var(--lime);
-}
-
-.band--lime {
-  --ground: var(--lime);
-  --ink: var(--black);
-  --accent: var(--black);
-}
-
-.band--black,
-.site-footer {
-  --ground: var(--black);
-  --ink: var(--white);
-  --accent: var(--lime);
+  position: relative;
+  padding-block: clamp(4rem, 11vw, 8.5rem);
 }
 
 /* Header */
 .site-header {
-  background: var(--ground);
-  color: var(--ink);
+  position: relative;
+  z-index: 2;
   padding-block: 1rem;
 }
 
@@ -192,7 +192,7 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 0.25rem 2rem;
 }
 
 .brand {
@@ -200,16 +200,15 @@ a:hover {
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
-  font-stretch: 125%;
-  font-weight: 800;
-  font-size: var(--step-1);
+  font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
-  color: var(--lime);
 }
 
-.brand:hover {
-  text-decoration: underline;
+.brand img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
 }
 
 .nav-list {
@@ -218,98 +217,73 @@ a:hover {
   gap: 0 1.5rem;
   padding: 0;
   list-style: none;
+  font-size: var(--step--1);
 }
 
 .nav-list a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-}
-
-/* Hero */
-.hero {
-  padding-block-start: clamp(1.5rem, 5vw, 3.5rem);
-}
-
-.hero__grid {
-  display: grid;
-  gap: var(--gap) clamp(2rem, 6vw, 5rem);
-  align-items: center;
-}
-
-@media (min-width: 56rem) {
-  .hero__grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  }
-}
-
-.lede {
-  max-width: 34em;
-  margin-block-start: 1.5rem;
-  font-size: var(--step-1);
-  line-height: 1.4;
-}
-
-.availability {
-  margin-block-start: 1.5rem;
-  font-weight: 700;
-  color: var(--lime);
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3rem;
-  margin-block-start: 1.5rem;
-  padding: 0.6rem 1.4rem;
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--black);
-  font-weight: 700;
+  color: var(--soft);
   text-decoration: none;
 }
 
-.button:hover {
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  color: var(--white);
   text-decoration: underline;
+  text-decoration-color: var(--lime);
+}
+
+/* Hero, shared */
+.lede {
+  max-width: 36em;
+  margin-block-start: 1.75rem;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--soft);
 }
 
 /* The gear display */
 .demo {
-  max-width: 28rem;
+  position: relative;
   width: 100%;
-  justify-self: center;
+  max-width: 26rem;
 }
 
 .demo__title {
-  margin-block-end: 0.75rem;
-  font-size: var(--step-0);
-  font-stretch: 100%;
-  font-weight: 700;
+  margin-block-end: 1rem;
+  font-size: var(--step--1);
+  font-weight: 550;
   letter-spacing: 0;
-  color: var(--white);
+  line-height: 1.4;
+  color: var(--soft);
 }
 
 .screen {
+  position: relative;
   overflow: hidden;
-  border-radius: 2rem;
-  border: 2px solid var(--white);
+  border-radius: 2.25rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
   background: var(--black);
-  color: var(--white);
+  box-shadow: 0 0 0 0.5rem rgb(255 255 255 / 0.04);
+  text-align: left;
 }
 
 .screen__bar {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.1rem 1.4rem 0;
-  font-weight: 700;
+  padding: 1.25rem 1.5rem 0;
+  font-size: var(--step--1);
+  font-weight: 650;
 }
 
 .readout {
   display: grid;
   grid-template-columns: 2fr 5fr;
   gap: 1.4rem;
-  padding: 1.6rem 1.4rem 0;
+  padding: 1.75rem 1.5rem 0;
   text-align: center;
 }
 
@@ -319,14 +293,15 @@ a:hover {
 }
 
 .readout dt {
-  font-size: var(--step--1);
+  font-size: 0.8125rem;
   font-weight: 600;
+  color: var(--soft);
 }
 
 .readout dd {
-  font-size: clamp(3.6rem, 19vw, 5.85rem);
-  font-stretch: 75%;
+  font-size: clamp(3.6rem, 19vw, 5.75rem);
   font-weight: 800;
+  letter-spacing: -0.05em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -336,8 +311,8 @@ a:hover {
   grid-template-columns: 2fr 5fr;
   gap: 1.4rem;
   height: 7rem;
-  padding: 0 1.4rem;
-  margin-block-start: 0.6rem;
+  padding: 0 1.5rem;
+  margin-block-start: 0.75rem;
 }
 
 .bars__set {
@@ -356,7 +331,9 @@ a:hover {
   flex: 1 1 0;
   max-width: 1.1rem;
   height: calc(var(--teeth) / 34 * 100%);
-  border: 2px solid var(--white);
+  border: 1.5px solid var(--white);
+  border-radius: 2px;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
 }
 
 .bars__set--front .bar {
@@ -372,13 +349,18 @@ a:hover {
   border-color: var(--amber);
 }
 
-/* A mark under each sprocket in the cross-chain zone. */
-.bar.is-zone::after {
+.bar::after {
   content: "";
   position: absolute;
-  inset: auto -4px -10px -4px;
-  height: 3px;
+  inset: auto -3px -10px -3px;
+  height: 2px;
   background: var(--amber);
+  opacity: 0;
+  transition: opacity 180ms var(--ease);
+}
+
+.bar.is-zone::after {
+  opacity: 1;
 }
 
 .zone-note {
@@ -386,14 +368,14 @@ a:hover {
   align-items: center;
   justify-content: flex-end;
   gap: 0.5rem;
-  padding: 1.1rem 1.4rem 1.2rem;
-  font-size: var(--step--1);
+  padding: 1.2rem 1.5rem 1.25rem;
+  font-size: 0.8125rem;
   color: var(--amber);
 }
 
 .zone-note__mark {
   width: 1.5rem;
-  height: 3px;
+  height: 2px;
   background: var(--amber);
 }
 
@@ -402,14 +384,14 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 1rem;
+  padding: 0.85rem 1rem;
   background: var(--amber);
   color: var(--black);
-  font-weight: 800;
+  font-size: var(--step--1);
+  font-weight: 750;
 }
 
-/* The warning keeps its space while hidden, so the buttons below do not move
-   when it appears. */
+/* The warning keeps its space while hidden, so the buttons below do not move. */
 .warning[hidden] {
   display: flex;
   visibility: hidden;
@@ -422,8 +404,8 @@ a:hover {
 .controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-block-start: 1.25rem;
+  gap: 0.6rem;
+  margin-block-start: 1.5rem;
 }
 
 .controls[hidden] {
@@ -433,160 +415,386 @@ a:hover {
 .controls button {
   flex: 1 1 auto;
   min-height: 3rem;
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--lime);
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--white);
   border-radius: 999px;
-  background: var(--lime);
+  background: var(--white);
   color: var(--black);
   font: inherit;
-  font-weight: 700;
+  font-size: var(--step--1);
+  font-weight: 650;
   cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
 }
 
 .controls button:hover {
-  background: var(--white);
-  border-color: var(--white);
+  background: var(--black);
+  color: var(--white);
 }
 
 .controls button:active {
-  background: var(--green);
-  color: var(--white);
+  transform: scale(0.97);
 }
 
 .demo__note {
   margin-block-start: 1rem;
   font-size: var(--step--1);
+  color: var(--soft);
 }
 
-/* What you see */
-.facts {
+
+/* Hero: text on the left, the display on the right with a green glow behind
+   it that fades into the black. */
+/* The hero slides up behind the header so the glow is not cut off at its top. */
+.hero {
+  margin-block-start: -5rem;
+  padding-block: calc(5rem + clamp(2rem, 6vw, 4.5rem)) clamp(6rem, 14vw, 11rem);
+  overflow: clip;
+}
+
+.hero__grid {
   display: grid;
-  gap: 2rem clamp(2rem, 6vw, 5rem);
-  margin-block-start: clamp(2rem, 5vw, 3.5rem);
+  gap: 4rem clamp(2rem, 6vw, 5rem);
+  align-items: center;
 }
 
-@media (min-width: 44rem) {
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 58rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .demo {
+    justify-self: end;
   }
 }
 
-.facts div {
-  padding-block-start: 1rem;
-  border-block-start: 3px solid var(--black);
+.lede {
+  color: #c3ccc7;
 }
 
-.facts dt {
-  font-size: var(--step-2);
-  font-stretch: 75%;
-  font-weight: 800;
-  line-height: 1.1;
+.demo::before {
+  content: "";
+  position: absolute;
+  inset: -32% -70%;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, var(--green-glow) 0%, var(--green) 45%, rgb(2 52 35 / 0) 100%);
+  pointer-events: none;
 }
 
-.facts dd {
-  max-width: 32em;
-  margin-block-start: 0.5rem;
+.hero__text {
+  position: relative;
+  z-index: 2;
 }
 
-/* Spoken gears */
-.spoken {
+.demo {
+  z-index: 1;
+}
+
+.demo__title,
+.demo__note {
+  color: #c3ccc7;
+}
+
+/* App Store badge: Apple's artwork, unaltered, with clear space around it. */
+.app-store {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-block-start: 2.25rem;
+  font-size: var(--step--1);
+  font-weight: 550;
+}
+
+.app-store img {
+  display: block;
+  width: auto;
+  height: 3rem;
+}
+
+.app-store a {
+  display: block;
+  border-radius: 0.6rem;
+}
+
+/* What you see: large cards, each with a drawn icon, a big heading and one short line */
+.features {
   display: grid;
-  gap: 3rem clamp(2rem, 6vw, 5rem);
-}
-
-@media (min-width: 56rem) {
-  .spoken {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  }
-}
-
-.spoken p {
-  max-width: 34em;
-  margin-block-start: 1.5rem;
-}
-
-.said {
-  margin-block-start: 2rem;
+  gap: 1rem;
+  margin-block-start: clamp(2.5rem, 6vw, 4rem);
   padding: 0;
   list-style: none;
 }
 
-.said li {
-  max-width: 18em;
-  font-size: var(--step-2);
-  font-stretch: 75%;
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--lime);
-}
-
-.said li + li {
-  margin-block-start: 1rem;
-}
-
-.plain-list {
-  margin-block-start: 1rem;
-  padding-inline-start: 1.2em;
-}
-
-.plain-list li + li {
-  margin-block-start: 0.5rem;
-}
-
-/* Good to know, privacy, support */
-.columns {
-  display: grid;
-  gap: 3.5rem clamp(2rem, 5vw, 4rem);
-}
-
-@media (min-width: 60rem) {
-  .columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (min-width: 46rem) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.columns h2 {
-  font-size: var(--step-2);
+.features li {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border: 1px solid var(--card-line);
+  border-radius: 2rem;
+  background: var(--card);
 }
 
-.columns h3 {
-  margin-block-start: 1.75rem;
-  font-size: var(--step-0);
+.features__icon {
+  width: auto;
+  height: clamp(4rem, 9vw, 6rem);
+  margin-block-end: clamp(2.5rem, 7vw, 5rem);
+  align-self: flex-start;
+  font-family: var(--heading-font);
 }
 
-.columns p {
-  margin-block-start: 1rem;
+.features h3 {
+  max-width: 13em;
+  margin-block-start: auto;
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1;
+  text-wrap: balance;
 }
 
-.columns h3 + p {
-  margin-block-start: 0.5rem;
+.features p {
+  max-width: 30em;
+  margin-block-start: 1.25rem;
+  color: var(--soft);
+}
+
+/* Accessibility */
+/* A wide green glow that spills behind the sections above and below and fades
+   to black. Its brightest colour is the brand green, the darkest green used:
+   white text on it is 13.8:1 and the softer text colours are 6.5:1 or more. */
+#accessibility::before {
+  content: "";
+  position: absolute;
+  inset: -45% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, var(--green) 0%, var(--green) 25%, rgb(2 52 35 / 0) 100%);
+  pointer-events: none;
+}
+
+.access {
+  position: relative;
+}
+
+.access p {
+  max-width: 36em;
+  margin-block-start: 1.5rem;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: #c3ccc7;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 52rem;
+  margin-block-start: 2.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+}
+
+.chips li {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 999px;
+}
+
+/* Good to know: plain cards with a faint border */
+.cards {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: clamp(2.5rem, 6vw, 4rem);
+}
+
+@media (min-width: 46rem) {
+  .cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .cards div {
+    grid-column: span 2;
+  }
+
+  .cards div:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+.cards div {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid var(--card-line);
+  border-radius: 1.5rem;
+  background: var(--card);
+}
+
+.cards dt {
+  font-size: var(--step-1);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cards dd {
+  margin-block-start: 0.6rem;
+  font-size: 1rem;
+  color: var(--soft);
 }
 
 /* Footer */
 .site-footer {
-  padding-block: 2rem 3rem;
-  border-block-start: 2px solid var(--green);
-  background: var(--ground);
-  color: var(--ink);
-  font-size: var(--step--1);
+  padding-block: 3rem;
+  border-block-start: 1px solid var(--line);
+  font-size: 1rem;
 }
 
-.site-footer p {
-  max-width: 60em;
+.site-footer .app-store {
+  margin-block-start: 0;
 }
 
-.site-footer p + p {
+.accordion {
+  max-width: 46rem;
+  margin-block: 2.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.accordion details {
+  border-block-start: 1px solid var(--line);
+}
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  font-size: var(--step-0);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that becomes a minus when the section is open. */
+.accordion summary::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: transform 200ms var(--ease);
+}
+
+.accordion details[open] summary::after {
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+.accordion__body {
+  padding-block: 0.25rem 1.75rem;
+  color: var(--soft);
+}
+
+.accordion__body h3 {
+  margin-block-start: 1.5rem;
+  font-size: var(--step-0);
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.accordion__body h3:first-child {
+  margin-block-start: 0;
+}
+
+.accordion__body p + p,
+.accordion__body ul + p {
   margin-block-start: 1rem;
 }
 
-.site-footer a {
+.accordion__body h3 + p {
+  margin-block-start: 0.5rem;
+}
+
+.plain-list {
+  margin-block-start: 0.75rem;
+  padding-inline-start: 1.2em;
+}
+
+.plain-list li + li {
+  margin-block-start: 0.4rem;
+}
+
+.small-print {
+  max-width: 60em;
+  font-size: var(--step--1);
+  color: var(--soft);
+}
+
+.small-print + .small-print {
+  margin-block-start: 0.75rem;
+}
+
+.small-print a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
 }
 
-/* Windows High Contrast and similar modes replace backgrounds, so the filled
-   bar and the warning are drawn with system colours instead. */
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+  }
+
+  .has-motion [data-reveal].is-seen {
+    opacity: 1;
+    transform: none;
+  }
+
+  .has-motion .demo[data-reveal] {
+    transform: translateY(2.5rem) scale(0.96);
+    transition-duration: 1000ms;
+  }
+
+  .has-motion .demo[data-reveal].is-seen {
+    transform: none;
+  }
+
+  .demo::before {
+    animation: glow 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      opacity: 0.75;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 @media (forced-colors: active) {
   .bar.is-on {
     background: CanvasText;
@@ -595,6 +803,18 @@ a:hover {
   .bar.is-zone::after,
   .zone-note__mark {
     background: CanvasText;
+  }
+
+  .accordion summary::after {
+    background: none;
+    content: "+";
+    width: auto;
+    height: auto;
+  }
+
+  .accordion details[open] summary::after {
+    background: none;
+    content: "\2212";
   }
 
   .warning {

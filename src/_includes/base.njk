@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ title }}</title>
     <meta name="description" content="{{ site.description }}">
-    <meta name="theme-color" content="#023423">
+    <meta name="theme-color" content="#000000">
     <meta property="og:title" content="{{ title }}">
     <meta property="og:description" content="{{ site.description }}">
     <meta property="og:type" content="website">
     <link rel="icon" href="/img/whichgear-logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-    <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/site.css">
     <script src="/js/demo.js" defer></script>
+    <script src="/js/site.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -21,16 +23,14 @@
     <header class="site-header">
       <div class="wrap site-header__inner">
         <a class="brand" href="/">
-          <img src="/img/whichgear-logo.svg" alt="" width="44" height="44">
+          <img src="/img/whichgear-logo.svg" alt="" width="32" height="32">
           <span>{{ site.name }}</span>
         </a>
         <nav aria-label="Sections of this page">
           <ul class="nav-list">
-            <li><a href="#what-you-see">What you see</a></li>
-            <li><a href="#spoken-gears">Spoken gears</a></li>
-            <li><a href="#good-to-know">Good to know</a></li>
-            <li><a href="#privacy">Privacy</a></li>
-            <li><a href="#support">Support</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#accessibility">Accessibility</a></li>
+            <li><a href="#compatibility">Compatibility</a></li>
           </ul>
         </nav>
       </div>
@@ -42,8 +42,44 @@
 
     <footer class="site-footer">
       <div class="wrap">
-        <p>{{ site.name }} is an independent app. It is not affiliated with, endorsed by or sponsored by Shimano. Shimano and Di2 are trade marks of Shimano Inc.</p>
-        <p><a href="#main">Back to the top</a></p>
+        {% include "app-store.njk" %}
+
+        <div class="accordion">
+          <details id="privacy">
+            <summary>Privacy policy</summary>
+            <div class="accordion__body">
+              <p>WhichGear does not collect, store or share any personal information.</p>
+              <ul class="plain-list">
+                <li>WhichGear uses Bluetooth only to read gear and battery information from your bike. That information is shown on screen and is not saved or sent anywhere.</li>
+                <li>Your settings, such as your chainrings and cassette, are stored only on your iPhone.</li>
+                <li>WhichGear has no accounts, no adverts, no analytics and no tracking.</li>
+                <li>WhichGear does not connect to the internet.</li>
+              </ul>
+              <p>If this ever changes, this page will be updated before the change is released.</p>
+              <p>This website does not use cookies or analytics either.</p>
+            </div>
+          </details>
+          <details id="support">
+            <summary>Support</summary>
+            <div class="accordion__body">
+              <h3>WhichGear cannot find my bike</h3>
+              <ol class="plain-list">
+                <li>Check that Bluetooth is switched on in your iPhone's Settings, and that WhichGear is allowed to use it.</li>
+                <li>Press a shift button to wake the Di2.</li>
+                <li>If nothing happens, press the button on the rear derailleur.</li>
+              </ol>
+              <h3>The tooth counts are wrong</h3>
+              <p>Open Settings in WhichGear and choose the chainrings and cassette fitted to your bike.</p>
+              {% if site.contactEmail %}
+                <h3>Still stuck?</h3>
+                <p>Email <a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a>.</p>
+              {% endif %}
+            </div>
+          </details>
+        </div>
+
+        <p class="small-print">{{ site.name }} is an independent app. It is not affiliated with, endorsed by or sponsored by Shimano. Shimano and Di2 are trade marks of Shimano Inc. Apple, the Apple logo and iPhone are trade marks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+        <p class="small-print"><a href="#main">Back to the top</a></p>
       </div>
     </footer>
   </body>
