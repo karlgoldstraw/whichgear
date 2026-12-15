@@ -29,6 +29,8 @@
   --white: #ffffff;
   --soft: #a9b5ae;
   --line: rgb(255 255 255 / 0.14);
+  --card: rgb(255 255 255 / 0.065);
+  --card-line: rgb(255 255 255 / 0.2);
   --amber: #ffbf33;
 
   --step--1: 0.9375rem;
@@ -534,9 +536,9 @@ a:hover {
   display: flex;
   flex-direction: column;
   padding: clamp(1.75rem, 4vw, 3rem);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
   border-radius: 2rem;
-  background: rgb(255 255 255 / 0.035);
+  background: var(--card);
 }
 
 .features__icon {
@@ -628,8 +630,9 @@ a:hover {
 
 .cards div {
   padding: clamp(1.5rem, 3vw, 2rem);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
   border-radius: 1.5rem;
+  background: var(--card);
 }
 
 .cards dt {
