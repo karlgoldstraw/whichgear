@@ -32,16 +32,16 @@
     spoken.textContent = (prefix ? prefix + " " : "") + (crossChained() ? "Cross-chaining. " : "") + gears;
   }
 
-  // Changing down moves to a bigger sprocket, which is an easier gear.
-  byId("down").addEventListener("click", function () {
-    if (rear === 0) return say("Already in the lowest gear.");
+  // On this page, Change up moves the selection left, to a bigger sprocket.
+  byId("up").addEventListener("click", function () {
+    if (rear === 0) return say("Already on the biggest sprocket.");
     rear -= 1;
     draw();
     say();
   });
-  // Changing up moves to a smaller sprocket, which is a harder gear.
-  byId("up").addEventListener("click", function () {
-    if (rear === sprockets.length - 1) return say("Already in the highest gear.");
+  // Change down moves the selection right, to a smaller sprocket.
+  byId("down").addEventListener("click", function () {
+    if (rear === sprockets.length - 1) return say("Already on the smallest sprocket.");
     rear += 1;
     draw();
     say();
@@ -49,6 +49,6 @@
 
   controls.hidden = false;
   byId("demo-note").textContent =
-    "Use the buttons to shift. Keep changing down to see the cross-chaining warning.";
+    "Use the buttons to shift. Keep changing up to see the cross-chaining warning.";
   draw();
 })();
