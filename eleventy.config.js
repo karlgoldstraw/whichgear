@@ -12,6 +12,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2":
       "fonts/archivo-latin-standard-normal.woff2",
+    "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2":
+      "fonts/inter-latin-wght-normal.woff2",
+    "node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2":
+      "fonts/schibsted-grotesk-latin-wght-normal.woff2",
   });
 
   return {

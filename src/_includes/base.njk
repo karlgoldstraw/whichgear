@@ -11,16 +11,18 @@
     <meta property="og:type" content="website">
     <link rel="icon" href="/img/whichgear-logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-    <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css">
+    {% if preview %}<meta name="robots" content="noindex">{% endif %}
+    <link rel="preload" href="/fonts/{{ fontFile or 'archivo-latin-standard-normal.woff2' }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/{{ stylesheet or 'site.css' }}">
     <script src="/js/demo.js" defer></script>
+    {% if motion %}<script src="/js/motion.js" defer></script>{% endif %}
   </head>
-  <body>
+  <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href="/">
+        <a class="brand" href="{{ page.url }}">
           <img src="/img/whichgear-logo.svg" alt="" width="44" height="44">
           <span>{{ site.name }}</span>
         </a>
