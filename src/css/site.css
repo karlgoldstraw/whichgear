@@ -225,7 +225,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  color: var(--soft);
+  color: var(--white);
   text-decoration: none;
 }
 
