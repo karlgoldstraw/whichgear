@@ -3,4 +3,127 @@ layout: base.njk
 title: "WhichGear: Di2 gears on your handlebars"
 sprockets: [34, 30, 27, 24, 21, 19, 17, 15, 14, 13, 12, 11]
 ---
-{% include "home.njk" %}
+<section class="band hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__text" data-reveal>
+      <h1 id="hero-title">Which Gear</h1>
+      <p class="lede">WhichGear shows your Shimano Di2 gears, battery level and cross-chaining warnings on the iPhone on your handlebars.</p>
+      {% include "app-store.njk" %}
+    </div>
+
+    <div class="demo" id="demo" data-reveal>
+      <h2 class="demo__title" id="demo-title">Try the display</h2>
+
+      {# The picture of the screen. The same facts are given as text in the list below it. #}
+      <div class="screen">
+        <p class="screen__bar"><span>WhichGear: Di2</span> <span><span class="visually-hidden">Battery </span>82%</span></p>
+
+        <dl class="readout">
+          <div class="readout__gear readout__gear--front">
+            <dt>Front</dt>
+            <dd id="front-number">50</dd>
+          </div>
+          <div class="readout__gear readout__gear--rear">
+            <dt>Rear</dt>
+            <dd id="rear-number">17</dd>
+          </div>
+        </dl>
+
+        <div class="bars" aria-hidden="true">
+          <div class="bars__set bars__set--front">
+            <span class="bar" data-ring="34" style="--teeth: 34"></span>
+            <span class="bar is-on" data-ring="50" style="--teeth: 50"></span>
+          </div>
+          <div class="bars__set bars__set--rear">
+            {%- for teeth in sprockets %}
+            <span class="bar{% if teeth == 17 %} is-on{% endif %}{% if loop.index0 < 3 %} is-zone{% endif %}" data-sprocket="{{ teeth }}" style="--teeth: {{ teeth }}"></span>
+            {%- endfor %}
+          </div>
+        </div>
+        <p class="zone-note" aria-hidden="true"><span class="zone-note__mark"></span> Cross-chain zone</p>
+
+        <p class="warning" id="warning" hidden>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm-1.2 7h2.4v6h-2.4V9Zm0 7.6h2.4V19h-2.4v-2.4Z"/></svg>
+          <span>Cross-chaining. <span id="advice">Change down.</span></span>
+        </p>
+      </div>
+
+      <div class="controls" id="controls" hidden>
+        <button type="button" id="easier">Bigger sprocket</button>
+        <button type="button" id="harder">Smaller sprocket</button>
+        <button type="button" id="ring">Change chainring</button>
+      </div>
+      <p class="visually-hidden" role="status" id="spoken"></p>
+      <p class="demo__note" id="demo-note">A picture of the app's screen, showing the 50 tooth chainring and the 17 tooth sprocket.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="what-you-see" aria-labelledby="see-title" tabindex="-1">
+  <div class="wrap">
+    <h2 id="see-title">What you see</h2>
+    <dl class="facts">
+      <div data-reveal>
+        <dt>Your gear, in big numbers</dt>
+        <dd>The chainring and sprocket you are in, shown as tooth counts such as 50 and 17. You can read them at a glance while you ride.</dd>
+      </div>
+      <div data-reveal>
+        <dt>Where you are on the cassette</dt>
+        <dd>A row of bars, one for each sprocket, with the one you are using filled in.</dd>
+      </div>
+      <div data-reveal>
+        <dt>Di2 battery level</dt>
+        <dd>The charge left in your Di2 battery, as a percentage at the top of the screen.</dd>
+      </div>
+      <div data-reveal>
+        <dt>A cross-chaining warning</dt>
+        <dd>Cross-chaining means using the big chainring with the biggest sprockets, or the small chainring with the smallest. It wears the chain, chainrings and sprockets out sooner. WhichGear marks those sprockets and tells you which way to change.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="accessibility" aria-labelledby="access-title" tabindex="-1">
+  <div class="wrap access">
+    <div data-reveal>
+      <h2 id="access-title">Built to be accessible</h2>
+      <p>WhichGear is made to work for as many riders as possible. Switch on “Speak gear changes” and it says each gear as you shift, and warns you when you cross-chain. That was made with blind and partially sighted riders on turbo trainers in mind.</p>
+    </div>
+    <ul class="chips" data-reveal>
+      <li>Spoken gear changes</li>
+      <li>Works fully with VoiceOver, the iPhone's screen reader</li>
+      <li>Works with larger text sizes</li>
+      <li>Light and dark appearance, with high contrast in both</li>
+      <li>Warnings never rely on colour alone</li>
+      <li>Portrait and landscape</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="good-to-know" aria-labelledby="know-title" tabindex="-1">
+  <div class="wrap">
+    <h2 id="know-title">Good to know</h2>
+    <dl class="cards">
+      <div data-reveal>
+        <dt>Works with Shimano Di2</dt>
+        <dd>WhichGear works with Shimano Di2 electronic shifting that has Bluetooth.</dd>
+      </div>
+      <div data-reveal>
+        <dt>Tested on 105 Di2</dt>
+        <dd>It has been tested on Shimano 105 Di2 12-speed (RD-R7150). Other Di2 groupsets with Bluetooth should work, but have not been tested yet.</dd>
+      </div>
+      <div data-reveal>
+        <dt>It only reads</dt>
+        <dd>WhichGear cannot shift gears or change any settings on your bike.</dd>
+      </div>
+      <div data-reveal>
+        <dt>Set up for your bike</dt>
+        <dd>You choose your chainrings and cassette in Settings so the tooth counts are right.</dd>
+      </div>
+      <div data-reveal>
+        <dt>iPhone with iOS 17</dt>
+        <dd>It needs an iPhone running iOS 17 or later.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
