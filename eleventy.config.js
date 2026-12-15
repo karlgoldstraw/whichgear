@@ -12,6 +12,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2":
       "fonts/inter-latin-wght-normal.woff2",
+    "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2":
+      "fonts/montserrat-latin-wght-normal.woff2",
   });
 
   return {

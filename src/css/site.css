@@ -1,6 +1,6 @@
 /* WhichGear website. Black ground throughout, with the brand green only ever
    fading into it. White type and white buttons. Lime is kept for small
-   details: the logo, focus rings, rules and quotation marks.
+   details: the logo and focus rings. Headings are Montserrat, text is Inter.
    Contrast: white on black 21:1; white on the deepest green 13.8:1; soft text
    (#a9b5ae) on black 9.6:1 and on green 6.3:1; lime on black 17.6:1;
    black on white buttons 21:1; black on amber 12.9:1. */
@@ -8,6 +8,14 @@
 @font-face {
   font-family: "Inter";
   src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -31,8 +39,9 @@
   --step-5: clamp(3rem, 1rem + 9vw, 7.5rem);
 
   --font: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.045em;
+  --heading-font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.035em;
 
   --gap: clamp(1.25rem, 4vw, 2.5rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -76,6 +85,15 @@ ol,
 dl,
 dd {
   margin: 0;
+}
+
+h1,
+h2,
+h3,
+.brand,
+.facts dt,
+.cards dt {
+  font-family: var(--heading-font);
 }
 
 h1,
@@ -511,7 +529,7 @@ a:hover {
   border-radius: 0.6rem;
 }
 
-/* What you see: green-tinted panels */
+/* What you see: plain cards with a faint border */
 .facts {
   display: grid;
   gap: 1rem;
@@ -528,21 +546,11 @@ a:hover {
   padding: clamp(1.5rem, 3vw, 2.25rem);
   border: 1px solid var(--line);
   border-radius: 1.5rem;
-  background: linear-gradient(160deg, rgb(2 52 35 / 0.95) 0%, rgb(2 52 35 / 0.2) 70%, rgb(2 52 35 / 0) 100%);
-}
-
-.facts dt::before {
-  content: "";
-  display: block;
-  width: 2rem;
-  height: 2px;
-  margin-block-end: 1.25rem;
-  background: var(--lime);
 }
 
 .facts dd {
   margin-block-start: 0.75rem;
-  color: #c3ccc7;
+  color: var(--soft);
 }
 
 /* Accessibility */
