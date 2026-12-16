@@ -1,10 +1,10 @@
-{# Apple's official badge, unaltered. It becomes a link once appStoreUrl is filled in
-   in src/_data/site.json. Until then it is a picture with "Coming soon" beside it. #}
+{# Apple's official badge, unaltered. It links to the App Store page set as appStoreUrl
+   in src/_data/site.json. Without that address it is a picture, not a link. #}
 <p class="app-store">
   {% if site.appStoreUrl %}
     <a href="{{ site.appStoreUrl }}"><img src="/img/download-on-the-app-store.svg" alt="Download WhichGear on the App Store" width="144" height="48"></a>
   {% else %}
     <img src="/img/download-on-the-app-store.svg" alt="App Store" width="144" height="48">
-    <span>Coming soon. It will be free.</span>
   {% endif %}
+  <span>It’s free.</span>
 </p>
